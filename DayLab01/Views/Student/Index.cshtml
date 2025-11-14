@@ -1,4 +1,22 @@
 ﻿@model IEnumerable<Student>
+
+@{
+    ViewData["Title"] = "Student List";
+    // Layout = "~/Views/Shared/MyLayout.cshtml";
+    Layout = "~/Views/Shared/MyLayoutHelper.cshtml";
+
+}
+
+
+@section Scripts{
+    <script>
+        var table =document.querySelector("table");
+        table.onclick = function onTableClick(){
+            table.style = "background-color: yellow;"
+        }
+    </script>
+}
+
 <a asp-action="Create" asp-controller="Student" asp-route-area="Admin" class="btn btn-primary"> Create Student</a>
 
 <table class="table table-striped">
@@ -15,6 +33,7 @@
             <th>Địa chỉ</th>
             <th>Email</th>
             <th>Anh</th>
+            <th>Score</th>
 
 
         </tr>
@@ -60,7 +79,7 @@
                         <img src="~/images/default.png" alt="No Avatar" width="60" height="60" style="object-fit:cover;border-radius:50%;" />
                     }
                 </td>
-                Viết cho tan
+                <td>@s.Score</td>
 
             </tr>
         }

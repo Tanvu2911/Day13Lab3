@@ -45,6 +45,10 @@ namespace DayLab01.Controllers
         [Route("Add")]
         public IActionResult Create()
         {
+           
+
+
+
             ViewBag.AllGenders = Enum.GetValues(typeof(Gender))
                              .Cast<Gender>()
                              .Select(g => g.ToString());
@@ -62,6 +66,29 @@ namespace DayLab01.Controllers
         [Route("Add")]
         public IActionResult Create(Student s ,IFormFile? AvatarFile)
         {
+            if (!ModelState.IsValid)
+            {
+
+                if(ModelState.IsValid)
+                {
+                    s.Id = listStudens.Last<Student>().Id + 1;
+                    listStudens.Add(s);
+                    return View("Index", listStudens);
+                }
+
+                ViewBag.AllGenders = Enum.GetValues(typeof(Gender)).Cast<Gender>().ToList();
+                ViewBag.AllBranches = new List<SelectListItem>()
+                {
+                    new SelectListItem() { Text = "IT", Value = "1" },
+                    new SelectListItem() { Text = "BE", Value = "2" },
+                    new SelectListItem() { Text = "CE", Value = "3" },
+                    new SelectListItem() { Text = "EE", Value = "4" }
+                };
+
+                return View();
+            }
+
+
             s.Id = listStudens.Last<Student>().Id+1;
             if (AvatarFile != null && AvatarFile.Length > 0)
             {
